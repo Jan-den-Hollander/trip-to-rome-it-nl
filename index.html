@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="nl-IT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rome Offline Planner & Tester</title>
+    <style>
+        :root {
+            --day1: #e91e63; --day2: #2196f3; --day3: #4caf50; --day4: #ff9800; --transport: #607d8b; --free: #212121; --test: #d32f2f;
+        }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; padding: 15px; color: #333; margin: 0; }
+        .card { background: white; border-radius: 12px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 1px solid #ddd; }
+        .header { padding: 12px; color: white; font-weight: bold; text-align: center; font-size: 1.1em; text-transform: uppercase; }
+        .header span { display: block; font-size: 0.8em; font-weight: normal; opacity: 0.9; }
+        .content { padding: 15px; }
+        .info-text { font-size: 0.9em; line-height: 1.5; margin-bottom: 10px; border-left: 3px solid #ccc; padding-left: 10px; text-align: left; }
+        .it { font-style: italic; color: #666; display: block; margin-top: 4px; border-top: 1px solid #eee; padding-top: 4px; }
+        .step { font-weight: bold; color: var(--test); }
+        .btn { 
+            display: block; padding: 14px; margin: 10px 0; border-radius: 8px; 
+            color: white; text-decoration: none; text-align: center; font-weight: bold; font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .btn span { display: block; font-size: 0.8em; font-weight: normal; }
+        .price { color: #d32f2f; font-weight: bold; }
+        h1 { text-align: center; font-size: 1.5em; color: #d32f2f; margin-top: 10px; margin-bottom: 2px; }
+        .subtitle { text-align: center; display: block; margin-bottom: 20px; font-style: italic; color: #666; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <h1>Onze Rome Reis</h1>
+    <span class="subtitle">Il nostro viaggio a Roma (65+)</span>
+
+    <div class="card" style="border: 2px solid var(--test);">
+        <div class="header" style="background: var(--test);">Stappenplan  <span>Piano d'azione</span></div>
+        <div class="content">
+            <div class="info-text">
+                <span class="step">Stap 1:</span> Open de link van de gedeelde lijst die ik je heb gestuurd. Klik in Google Maps op <strong>'Volgen'</strong>. De hartjes staan nu in jouw kaart.<br>
+                <span class="it"><span class="step">Passo 1:</span> Apri il link della lista condivisa. In Google Maps, clicca su <strong>'Segui'</strong>. Ora i cuori sono sulla tua mappa.</span>
+            </div>
+            <div class="info-text">
+                <span class="step">Stap 2:</span> Zoek 'Rome' in de app. Klik op de naam onderaan, kies de 3 puntjes rechtsboven en kies <strong>'Offline kaart downloaden'</strong>. Wacht tot deze klaar is.<br>
+                <span class="it"><span class="step">Passo 2:</span> Cerca 'Roma'. Clicca sul nome in basso, tocca i 3 puntini in alto a destra e scegli <strong>'Scarica mappa offline'</strong>. Attendi il completamento.</span>
+            </div>
+            <div class="info-text">
+                <span class="step">Stap 3:</span> Schakel nu je <strong>vliegtuigstand</strong> in. WiFi en Mobiele data moeten UIT staan.<br>
+                <span class="it"><span class="step">Passo 3:</span> Ora attiva la <strong>modalità aereo</strong>. WiFi e dati mobili devono essere SPENTI.</span>
+            </div>
+            <div class="info-text">
+                <span class="step">Stap 4:</span> Gebruik de knoppen hieronder om te testen of de kaart opent en de hartjes zichtbaar blijven.<br>
+                <span class="it"><span class="step">Passo 4:</span> Usa i pulsanti qui sotto per testare se la mappa si apre e i cuori restano visibili.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="header" style="background: var(--free);">Vrije Keuze <span>Scelta libera</span></div>
+        <div class="content">
+            <div class="info-text">
+                Bekijk je eigen favorieten (hartjes) op de kaart rondom het hotel.<br>
+                <span class="it">Visualizza i tuoi preferiti (cuori) sulla mappa intorno all'hotel.</span>
+            </div>
+            <a href="geo:41.9001,12.4922?z=16" class="btn" style="background: var(--free);">
+                BEKIJK HARTJES <span>VEDI I PREFERITI</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="header" style="background: var(--day1);">Dag 1: Klassiek <span>Giorno 1: Classico</span></div>
+        <div class="content">
+            <div class="info-text">
+                Trevi (<span class="price">€2</span>) & Pantheon (<span class="price">€5</span>).<br>
+                <span class="it">Fontana di Trevi e Pantheon.</span>
+            </div>
+            <a href="geo:41.9009,12.4833?q=41.9009,12.4833(Trevi+Pantheon)" class="btn" style="background: var(--day1);">
+                OPEN KAART <span>APRI MAPPA</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="header" style="background: var(--day2);">Dag 2: Antiek <span>Giorno 2: Antico</span></div>
+        <div class="content">
+            <div class="info-text">
+                Colosseo (<span class="price">€18+</span>) & Trastevere.<br>
+                <span class="it">Colosseo e rione Trastevere.</span>
+            </div>
+            <a href="geo:41.8902,12.4922?q=41.8902,12.4922(Colosseo+Trastevere)" class="btn" style="background: var(--day2);">
+                OPEN KAART <span>APRI MAPPA</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="header" style="background: var(--day3);">Dag 3: Markten <span>Giorno 3: Mercati</span></div>
+        <div class="content">
+            <div class="info-text">
+                Porta Portese & Eataly Ostiense.<br>
+                <span class="it">Mercato Porta Portese ed Eataly.</span>
+            </div>
+            <a href="geo:41.8701,12.4837?q=41.8701,12.4837(Eataly+Markten)" class="btn" style="background: var(--day3);">
+                OPEN KAART <span>APRI MAPPA</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="header" style="background: var(--day4);">Dag 4: Vaticaan <span>Giorno 4: Vaticano</span></div>
+        <div class="content">
+            <div class="info-text">
+                Basilica & Musei (<span class="price">±€20</span>).<br>
+                <span class="it">San Pietro e Musei Vaticani.</span>
+            </div>
+            <a href="geo:41.9022,12.4539?q=41.9022,12.4539(Vaticano+Gianicolo)" class="btn" style="background: var(--day4);">
+                OPEN KAART <span>APRI MAPPA</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="header" style="background: var(--transport);">Hotel & Station <span>Hotel e Stazione</span></div>
+        <div class="content">
+            <div class="info-text">
+                Route Hotel Belle Époque ↔ Termini.<br>
+                <span class="it">Percorso tra Hotel e Stazione.</span>
+            </div>
+            <a href="geo:41.90998,12.50201?q=41.90998,12.50201(Hotel+Belle+Epoque)" class="btn" style="background: var(--transport);">
+                MAPS START <span>AVVIA MAPPE</span>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
