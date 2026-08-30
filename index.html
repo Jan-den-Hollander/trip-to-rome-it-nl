@@ -1,9 +1,9 @@
 <!--
 ================================================================================
-  trip to Rome Rivelazione — Strumento di Rilevamento della città 
-  Versione 1.0 — 2025
+  Onze Rome Reis — Rome Offline Planner & Tester
+  Versione 2.0 — 2026
 ================================================================================
-  Copyright (c) 2025 Jan den Hollander 
+  Copyright (c) 2026 Jan den Hollander
   Tutti i diritti riservati.
 
   Quest'opera è protetta dal diritto d'autore (Legge 633/1941, Italia;
@@ -11,7 +11,7 @@
   È vietata la riproduzione, distribuzione o creazione di opere derivate
   senza esplicito consenso scritto dell'autore.
 
-  Contact: jandenhollander@duck.com 
+  Contact: jandenhollander@duck.com
 ================================================================================
 -->
 <!DOCTYPE html>
@@ -20,6 +20,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rome Offline Planner & Tester</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d32f2f">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Rome Reis">
+
     <style>
         :root {
             --day1: #e91e63; --day2: #2196f3; --day3: #4caf50; --day4: #ff9800; --transport: #607d8b; --free: #212121; --test: #d32f2f;
@@ -41,6 +50,8 @@
         .price { color: #d32f2f; font-weight: bold; }
         h1 { text-align: center; font-size: 1.5em; color: #d32f2f; margin-top: 10px; margin-bottom: 2px; }
         .subtitle { text-align: center; display: block; margin-bottom: 20px; font-style: italic; color: #666; font-size: 0.9em; }
+        footer { text-align: center; padding: 20px 15px 10px; margin-top: 10px; font-size: 0.75em; color: #999; border-top: 1px solid #ddd; line-height: 1.6; }
+        footer .it-copy { font-style: italic; display: block; }
     </style>
 </head>
 <body>
@@ -52,9 +63,13 @@
         <div class="header" style="background: var(--test);">Stappenplan  <span>Piano d'azione</span></div>
         <div class="content">
             <div class="info-text">
-                <span class="step">Stap 1:</span> Open de link van de gedeelde lijst die ik je heb gestuurd. Klik in Google Maps op <strong>'Volgen'</strong>. De hartjes staan nu in jouw kaart.<br>
-                <span class="it"><span class="step">Passo 1:</span> Apri il link della lista condivisa. In Google Maps, clicca su <strong>'Segui'</strong>. Ora i cuori sono sulla tua mappa.</span>
+                <span class="step">Stap 1:</span> Tik op de knop hieronder om de lijst met favoriete locaties te openen en klik in Google Maps op <strong>'Volgen'</strong>. De hartjes staan dan in jouw eigen kaart. Dit werkt voor iedereen, ook als je mij niet kent.<br>
+                <span class="it"><span class="step">Passo 1:</span> Tocca il pulsante qui sotto per aprire la lista dei luoghi preferiti e clicca su <strong>'Segui'</strong> in Google Maps. I cuori appariranno sulla tua mappa. Funziona per chiunque, anche se non mi conosci.</span>
             </div>
+            <!-- VERVANG DE HREF HIERONDER DOOR JOUW PUBLIEKE GOOGLE MAPS LIJST-LINK ("Iedereen met de link kan bekijken") -->
+            <a href="https://maps.app.goo.gl/KcB2A16RJ8cGE6d87?g_st=ac" class="btn" style="background: var(--test);">
+                OPEN FAVORIETENLIJST <span>APRI LISTA PREFERITI</span>
+            </a>
             <div class="info-text">
                 <span class="step">Stap 2:</span> Zoek 'Rome' in de app. Klik op de naam onderaan, kies de 3 puntjes rechtsboven en kies <strong>'Offline kaart downloaden'</strong>. Wacht tot deze klaar is.<br>
                 <span class="it"><span class="step">Passo 2:</span> Cerca 'Roma'. Clicca sul nome in basso, tocca i 3 puntini in alto a destra e scegli <strong>'Scarica mappa offline'</strong>. Attendi il completamento.</span>
@@ -147,6 +162,44 @@
             </a>
         </div>
     </div>
+
+    <footer>
+        © 2026 Jan den Hollander — Alle rechten voorbehouden
+        <span class="it-copy">Tutti i diritti riservati</span>
+        jandenhollander@duck.com
+    </footer>
+
+    <script>
+    // Integriteitscontrole: als de copyright-footer verwijderd of gewijzigd wordt, blokkeer de app.
+    (function () {
+        function blockApp() {
+            if (document.getElementById('integrity-block')) return;
+            var overlay = document.createElement('div');
+            overlay.id = 'integrity-block';
+            overlay.style.cssText = 'position:fixed;inset:0;background:#111;color:#fff;z-index:99999;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-family:sans-serif;';
+            overlay.innerHTML = '<div><p>Deze app is aangepast en kan niet worden weergegeven.<br><span style="font-style:italic;">Questa app è stata modificata e non può essere visualizzata.</span></p><p style="font-size:0.8em;opacity:0.7;">© Jan den Hollander</p></div>';
+            document.body.appendChild(overlay);
+        }
+        function checkFooter() {
+            var f = document.querySelector('footer');
+            if (!f || f.textContent.indexOf('Jan den Hollander') === -1) {
+                blockApp();
+            }
+        }
+        window.addEventListener('DOMContentLoaded', function () {
+            checkFooter();
+            var observer = new MutationObserver(checkFooter);
+            observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+        });
+    })();
+
+    // PWA service worker registratie
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('sw.js').catch(function () {});
+        });
+    }
+    </script>
 
 </body>
 </html>
